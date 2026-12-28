@@ -1,13 +1,31 @@
 appId: com.example.cleanpick
 ---
-# Flow 01: Login Customer (label UI sesuai login_page.dart)
-# Prasyarat: Aplikasi berada di halaman Login; isi kredensial uji lewat env -e TEST_EMAIL=... -e TEST_PASSWORD=...
-- assertVisible: "Selamat Datang Kembali"
-- tapOn: "Email"
-- eraseText: 50
+# Flow 01: Login Customer (idempoten, label UI asli CleanPick)
+# Jalankan: maestro test -e TEST_EMAIL=... -e TEST_PASSWORD=... 01_login.yaml
+- launchApp
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Beranda"
+    commands:
+      - tapOn: "Profil"
+      - scrollUntilVisible:
+          element: "Logout"
+          direction: DOWN
+      - tapOn: "Logout"
+- extendedWaitUntil:
+    visible: "Selamat Datang Kembali"
+    timeout: 15000
+- tapOn:
+    below: "Email"
+- eraseText: 60
 - inputText: ${TEST_EMAIL}
 - tapOn: "Masukkan password Anda"
+- eraseText: 60
 - inputText: ${TEST_PASSWORD}
 - hideKeyboard
 - tapOn: "Masuk"
+- extendedWaitUntil:
+    visible: "Beranda"
+    timeout: 15000
 - assertVisible: "Beranda"

@@ -1,7 +1,25 @@
 appId: com.example.cleanpick
 ---
-# Flow 03: Create Order + Price Preview + Konfirmasi Pesanan (tanpa submit ke Firestore)
-# Prasyarat: Pengguna sudah login sebagai Customer dan berada di halaman Beranda.
+# Flow 03: Create Order + Estimasi Harga + Validasi Tanggal (idempoten, tanpa submit ke Firestore)
+# Jalankan: maestro test -e TEST_EMAIL=... -e TEST_PASSWORD=... 03_create_order.yaml
+- launchApp
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Selamat Datang Kembali"
+    commands:
+      - tapOn:
+          below: "Email"
+      - eraseText: 60
+      - inputText: ${TEST_EMAIL}
+      - tapOn: "Masukkan password Anda"
+      - eraseText: 60
+      - inputText: ${TEST_PASSWORD}
+      - hideKeyboard
+      - tapOn: "Masuk"
+      - extendedWaitUntil:
+          visible: "Beranda"
+          timeout: 15000
 - assertVisible: "Beranda"
 - tapOn: "Pesan Sekarang"
 - assertVisible: "Pesan"

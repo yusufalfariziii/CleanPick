@@ -1,0 +1,22 @@
+appId: com.example.cleanpick
+---
+# Flow 03: Create Order + Price Preview + Konfirmasi Pesanan (tanpa submit ke Firestore)
+# Prasyarat: Pengguna sudah login sebagai Customer dan berada di halaman Beranda.
+- assertVisible: "Beranda"
+- tapOn: "Pesan Sekarang"
+- assertVisible: "Pesan"
+- assertVisible: "Alamat Pengambilan"
+- assertVisible: "Jenis Sampah"
+- assertVisible: "Berat Sampah (kg)"
+- scrollUntilVisible:
+    element: "Pickup\nKapasitas hingga 500 kg"
+    direction: DOWN
+- tapOn: "Pickup\nKapasitas hingga 500 kg"
+- scrollUntilVisible:
+    element: "Total Estimasi"
+    direction: DOWN
+- assertVisible: "Estimasi Biaya"
+- assertVisible: "Rp 35.000"
+- assertVisible: "Rp 55.000"
+- tapOn: "Pesan Sekarang"
+- assertVisible: "Lengkapi jenis sampah, berat, dan tanggal pengangkutan"
